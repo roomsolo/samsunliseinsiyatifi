@@ -31,7 +31,7 @@ Samsun Lise İnisiyatifi - lise öğrencilerinin projeler geliştirdiği, sosyal
 
 ## Demo
 
-[Canlı demoyu buradan görüntüleyin] (link ekleyebilirsiniz)
+[Canlı demoyu buradan görüntüleyin](https://samsunliseinsiyatifi.vercel.app/)
 
 ## Lisans
 
