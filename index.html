@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Samsun Lise İnisiyatifi | Profesyonel Öğrenci Topluluğu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: #1a2c2e;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid #eef2f0;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      background: linear-gradient(135deg, #1E5631, #2C7A47);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #5B8C5A;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #2C3E2F;
+      transition: 0.2s;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: #1E5631;
+      border-bottom-color: #2C7A47;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      color: #1E5631;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 110px 0 80px;
+      border-bottom: 1px solid #ECF1EF;
+    }
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #1E5631;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      letter-spacing: -0.3px;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #F4A261;
+      margin: 0.8rem auto 0;
+      border-radius: 4px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #F8FBF9 0%, #F0F5F2 100%);
+      text-align: center;
+      border-bottom: none;
+    }
+    .hero-content h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #1E5631;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: #4B6B4A;
+      font-weight: 500;
+    }
+    .btn-apply {
+      background: #F4A261;
+      color: #fff;
+      border: none;
+      padding: 1rem 2.8rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 6px 14px rgba(244, 162, 97, 0.25);
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-apply:hover {
+      background: #E07C3C;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px rgba(244, 162, 97, 0.3);
+    }
+
+    .about-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #2C3E2F;
+    }
+    .about-text p {
+      margin-bottom: 1.2rem;
+    }
+    .about-image {
+      flex: 1;
+      background: #E9F0EC;
+      border-radius: 24px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+    }
+    .image-placeholder {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s ease;
+    }
+    .about-image:hover .image-placeholder {
+      transform: scale(1.02);
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.25s;
+      width: 280px;
+      flex: 1 1 260px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+      border: 1px solid #E2EBE6;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+      border-color: #F4A261;
+    }
+    .card-img {
+      width: 100%;
+      height: 220px;
+      background-color: #D9E3DE;
+      background-size: cover;
+      background-position: center;
+    }
+    .card-content {
+      padding: 1.5rem;
+    }
+    .card-content h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1E5631;
+      margin-bottom: 0.5rem;
+    }
+    .card-content p {
+      color: #5A7262;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .form-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 2rem 2rem 2.5rem;
+      border-radius: 28px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.04);
+      border: 1px solid #E2EBE6;
+    }
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #2C5F2D;
+      font-size: 0.9rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid #D0DDD6;
+      border-radius: 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: #FEFEFC;
+      transition: 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #F4A261;
+      box-shadow: 0 0 0 3px rgba(244, 162, 97, 0.15);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .submit-btn {
+      background: #1E5631;
+      color: white;
+      border: none;
+      padding: 1rem 1.8rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 40px;
+      cursor: pointer;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+    }
+    .submit-btn:hover {
+      background: #2C7A47;
+      transform: translateY(-1px);
+    }
+    .form-note {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: #8BA18B;
+    }
+
+    footer {
+      background: #F4F7F5;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      color: #5A7262;
+      border-top: 1px solid #E2EBE6;
+    }
+
+    @media (max-width: 860px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        background: white;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 0;
+        gap: 1.8rem;
+        transition: 0.3s;
+        box-shadow: 0 20px 30px rgba(0,0,0,0.05);
+        border-bottom: 1px solid #E2EBE6;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .hero-content h2 {
+        font-size: 2.4rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .about-grid {
+        flex-direction: column;
+      }
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+    @media (max-width: 550px) {
+      .hero-content h2 {
+        font-size: 1.9rem;
+      }
+      .btn-apply {
+        padding: 0.8rem 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <h1>Samsun Lise İnisiyatifi</h1>
+      <span>AÇıklama.</span>
+    </div>
+    <button class="menu-toggle" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">ANA</a></li>
+      <li><a href="#about">HAKKIMIZDA</a></li>
+      <li><a href="#team">EKİBİMİZ</a></li>
+      <li><a href="#projects">PROJELERİMİZ</a></li>
+      <li><a href="#contact">İLETİŞİM VE BAŞVURU</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h2>Samsun'da Lise Öğrencileri İçin<br>Yeni Bir Vizyon</h2>
+      <p>Açıklama.</p>
+      <button class="btn-apply" id="homeApplyBtn">Hemen Başvur →</button>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Hakkımızda</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p><strong>Samsun Lise İnisiyatifi</strong>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In tempus justo non diam laoreet, sit amet gravida erat hendrerit. Nunc tempus sed quam eget fermentum. Suspendisse aliquam sapien lacus, non faucibus erat fermentum eget. Donec vulputate massa suscipit est vestibulum eleifend.</p>
+        </div>
+        <div class="about-image">
+          <div class="image-placeholder" style="background-image: url('https://picsum.photos/id/20/600/450');"></div>
+        </div>
+      </div>
+      <div style="margin-top: 2.5rem;" class="about-grid">
+        <div class="about-image">
+          <div class="image-placeholder" style="background-image: url('https://picsum.photos/id/26/600/450');"></div>
+        </div>
+        <div class="about-text">
+          <p><i class="fas fa-map-marker-alt" style="color:#F4A261; margin-right: 8px;"></i> <strong>Konum:</strong> loren ipsum.</p>
+          <p><i class="fas fa-calendar-alt" style="color:#F4A261; margin-right: 8px;"></i> <strong>Vizyon & Misyon:</strong> lorem ipsum.</p>
+          <p><i class="fas fa-hand-sparkles" style="color:#F4A261; margin-right: 8px;"></i> <strong>Değerlerimiz:</strong> lorem ipsum.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="container">
+      <h2 class="section-title">Ekibimiz</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://randomuser.me/api/portraits/lego/3.jpg');"></div>
+          <div class="card-content">
+            <h3>Salih Berkay Çolak</h3>
+            <p>roller.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://randomuser.me/api/portraits/lego/4.jpg');"></div>
+          <div class="card-content">
+            <h3>Furkan Şimşek</h3>
+            <p>roller.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://randomuser.me/api/portraits/lego/5.jpg');"></div>
+          <div class="card-content">
+            <h3>Zeynep Beyza Buhurci</h3>
+            <p>roller.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://randomuser.me/api/portraits/lego6.jpg');"></div>
+          <div class="card-content">
+            <h3>Emirhan Kırcı</h3>
+            <p>roller.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projelerimiz</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://picsum.photos/id/48/400/300');"></div>
+          <div class="card-content">
+            <h3>proje</h3>
+            <p>açıklama.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://picsum.photos/id/96/400/300');"></div>
+          <div class="card-content">
+            <h3>proje</h3>
+            <p>açıklama.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://picsum.photos/id/91/400/300');"></div>
+          <div class="card-content">
+            <h3>proje</h3>
+            <p>açıklama.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://picsum.photos/id/155/400/300');"></div>
+          <div class="card-content">
+            <h3>proje</h3>
+            <p>açıklama.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">İletişim & Başvuru</h2>
+      <div class="form-wrapper">
+        <p style="margin-bottom: 1.5rem; text-align: center; font-weight: 500;">Samsun Lise İnisiyatifi'ne katılmak, projelerimiz hakkında bilgi almak veya sorularınız için lütfen formu doldurun. Mesajınız doğrudan ekibimize iletilecektir.</p>
+        <form id="contactForm" action="mailto:info@brky.clk0@gmail.com" method="POST" enctype="text/plain">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Ad Soyad</label>
+            <input type="text" name="Ad Soyad" placeholder="Örn: Ayşe Yılmaz" required>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> E-posta Adresi</label>
+            <input type="email" name="E-posta" placeholder="ornek@mail.com" required>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-school"></i> Okul / Sınıf</label>
+            <input type="text" name="Kurum" placeholder="Örn: Aziz Atik Fen Lisesi">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-comment-dots"></i> Mesajınız veya Başvuru Notu</label>
+            <textarea name="Mesaj" placeholder="Neden aramıza katılmak istiyorsunuz? Veya projelerimiz hakkında sorularınız..."></textarea>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-tag"></i> Başvuru Tipi</label>
+            <select name="Başvuru Tipi">
+              <option value="Üye Olmak İstiyorum">Üye Olmak İstiyorum</option>
+              <option value="Proje Önerisi">Proje Önerisi</option>
+              <option value="Gönüllü Katkı">Gönüllü Katkı</option>
+              <option value="Soru / İş Birliği">Soru / İş Birliği</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Gönder & Başvur</button>
+          <div class="form-note">
+            <i class="fas fa-lock"></i> Bilgileriniz gizlidir. Formu gönderdiğinizde e-posta istemciniz açılacaktır.
+          </div>
+        </form>
+        <p style="margin-top: 1.5rem; text-align: center; font-size: 0.85rem;">Ya da doğrudan bize yazın: <strong>bumailsırfburadolsundiye@berkay.colak</strong>  |  <i class="fab fa-instagram"></i> @acacagımızinsta</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Samsun Lise İnisiyatifi </p>
+  <p style="margin-top: 0.5rem;"><i class="fas fa-leaf" style="color:#1E5631;"></i> acıklama.</p>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  if(menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  }
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  const homeApplyBtn = document.getElementById('homeApplyBtn');
+  if(homeApplyBtn) {
+    homeApplyBtn.addEventListener('click', () => {
+      const contactSection = document.getElementById('contact');
+      if(contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+
+  const form = document.getElementById('contactForm');
+  if(form) {
+    form.addEventListener('submit', function(e) {
+      const nameInput = form.querySelector('input[name="Ad Soyad"]');
+      const emailInput = form.querySelector('input[name="E-posta"]');
+      if(!nameInput.value.trim() || !emailInput.value.trim()) {
+        e.preventDefault();
+        alert('Lütfen ad soyad ve e-posta alanlarını doldurun.');
+      } else {
+        const confirmSend = confirm('Form gönderildiğinde e-posta uygulamanız açılacaktır. Devam etmek istiyor musunuz?');
+        if(!confirmSend) {
+          e.preventDefault();
+        }
+      }
+    });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId === "#" || targetId === "") return;
+      const targetElement = document.querySelector(targetId);
+      if(targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+        history.pushState(null, null, targetId);
+      }
+    });
+  });
+</script>
+</body>
+</html>
